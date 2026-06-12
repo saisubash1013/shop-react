@@ -1,7 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
-
+import useCart from '../../hooks/useCart';
 const Navbar = () =>{
     const location = useLocation();
+    const { getCartCount } = useCart();
     return(
         <nav style={styles.nav}>
             <div style={styles.container}>
@@ -26,7 +27,9 @@ const Navbar = () =>{
                         : styles.link
                     }
                     >
-                        Cart
+                        🛒 Cart {getCartCount() > 0 && (
+    <span style={styles.badge}>{getCartCount()}</span>
+  )}
                     </Link>
                 </div>
             </div>
@@ -74,6 +77,15 @@ nav: {
     backgroundColor: '#e94560',
     color: '#ffffff',
   },
+  badge: {
+  backgroundColor: '#e94560',
+  color: 'white',
+  borderRadius: '50%',
+  padding: '2px 7px',
+  fontSize: '0.75rem',
+  fontWeight: 'bold',
+  marginLeft: '4px',
+},
 };
 
 export default Navbar;

@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getProductById } from "../services/productService";
 import { formatPrice } from "../utils/formatPrice";
+import useCart from '../hooks/useCart';
 
 const ProductDetailPage = () => {
     const {id} = useParams();
     const navigate = useNavigate();
+    const { addToCart } = useCart();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -56,7 +58,8 @@ const ProductDetailPage = () => {
 
           <p style={styles.price}>{formatPrice(product.price)}</p>
 
-          <button style={styles.cartBtn}>
+          <button style={styles.cartBtn}
+          onClick={() => addToCart(product)}>
             🛒 Add to Cart
           </button>
 
